@@ -91,7 +91,7 @@ In real code, generate the heading ID with `useId` (see the next question) so se
 
 `useId()` generates a **unique ID that is stable across server and client rendering**, for linking elements with accessibility attributes: `htmlFor`/`id`, `aria-describedby`, `aria-labelledby`, `aria-controls`.
 
-Hard-coded IDs break when a component is rendered more than once on a page, and IDs generated with a counter or `Math.random()` do not match between the server-rendered HTML and the client, causing hydration errors.
+Hard-coded IDs break when a component is rendered more than once on a page, and IDs made with a counter or `Math.random()` do not match between the server-rendered HTML and the client, causing hydration errors.
 
 ```jsx
 import { useId } from 'react';

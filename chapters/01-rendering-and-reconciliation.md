@@ -116,7 +116,7 @@ A good key is:
 
 - **Stable**: the same item gets the same key on every render.
 - **Unique among siblings** (it does not need to be globally unique).
-- **Derived from the data**: a database ID, a slug, or an ID generated once when the item is created.
+- **Derived from the data**: a database ID, a slug, or an ID assigned once when the item is created.
 
 ```jsx
 function TodoList({ todos }) {

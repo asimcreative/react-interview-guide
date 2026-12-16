@@ -1,0 +1,29 @@
+{
+  "name": "react-interview-guide",
+  "version": "1.0.0",
+  "description": "React 19 interview questions with concise answers: rendering and reconciliation, hooks, effects, memoization, Actions, useActionState, useOptimistic, Server Components, Suspense, testing, accessibility and state management.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "react",
+    "react-19",
+    "interview",
+    "interview-questions",
+    "react-hooks",
+    "server-components",
+    "testing-library",
+    "frontend"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "(CC-BY-4.0 AND MIT)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/react-interview-guide.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

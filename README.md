@@ -1,10 +1,22 @@
-# React Interview Guide
+# React Interview Guide: 92 React 19 interview questions with answers
+
+React Interview Guide is a free, open-source set of 92 React interview questions for front-end developers preparing for interviews and for interviewers, with clear, accurate answers for React 19 from junior to senior level. It is written by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Start reading: [Rendering, Reconciliation and Keys](chapters/01-rendering-and-reconciliation.md)** · Get a local copy: `git clone https://github.com/asimcreative/react-interview-guide.git`
 
 [![CI](https://github.com/asimcreative/react-interview-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/react-interview-guide/actions/workflows/ci.yml)
 
-Over 90 React interview questions with **clear, accurate answers for React 19**, from junior to senior level. Every answer is hidden in a collapsible block so you can test yourself first. Answers explain the *why*, show idiomatic code, and point out the pitfalls interviewers like to probe.
+Every answer is hidden in a collapsible block so you can test yourself first. Answers explain the *why*, show idiomatic code, and point out the pitfalls interviewers like to probe.
 
 Answers target **React 19** (including features up to React 19.2 where noted): Actions, `useActionState`, `useOptimistic`, `use`, `ref` as a prop, ref cleanup functions, `<Context>` as a provider, Server Components and the React Compiler, as well as the fundamentals that have not changed.
+
+## Features
+
+- **92 questions in 15 chapters:** rendering and keys, state, hooks, `useEffect`, memoization, refs, context, forms, Actions, Server Components, Suspense, performance, testing, accessibility and state management.
+- **Tagged by level:** every question is marked `Junior`, `Mid` or `Senior`.
+- **Self-test format:** answers are hidden in collapsible blocks.
+- **Runnable examples:** plain JavaScript examples marked `js run` are executed by `npm test`, which checks their output against the comments.
+- **Checked in CI:** links, anchors, answer blocks, numbering and unique question titles are verified on every push.
 
 ## Contents
 
@@ -35,6 +47,28 @@ Each question is tagged with a level: `Junior`, `Mid` or `Senior`.
 - **Upgrading to React 19:** chapters 6 to 11 cover what changed: refs, context providers, form Actions, the new hooks, Server Components and error handling.
 
 The answers are deliberately concise. The [official React documentation](https://react.dev) is the source of truth, and the [Testing Library docs](https://testing-library.com/docs/react-testing-library/intro/) cover testing in depth.
+
+## FAQ
+
+### Is the React Interview Guide free?
+
+Yes. The text is licensed under CC BY 4.0 and the code examples under MIT, so you can read, share and adapt it, including commercially, with credit.
+
+### Which React version do the answers cover?
+
+React 19, including features up to React 19.2 where noted. Experimental or canary-only APIs are left out or clearly labelled.
+
+### Does it cover the new React 19 features?
+
+Yes. Chapters 6 to 11 cover what changed in React 19: `ref` as a prop and ref cleanup, `<Context>` as a provider, form Actions, `useActionState`, `useOptimistic`, `use`, Server Components and error handling.
+
+### Is it for junior or senior developers?
+
+Both. Each question is tagged `Junior`, `Mid` or `Senior`, and senior answers focus on trade-offs such as when *not* to use a feature.
+
+### How do I report a wrong or outdated answer?
+
+Open an issue or a pull request with a link to the relevant page on react.dev or another reliable source, and mention the React version the behaviour applies to.
 
 ## Code examples and checks
 

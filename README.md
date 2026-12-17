@@ -1,5 +1,7 @@
 # React Interview Guide
 
+[![CI](https://github.com/asimcreative/react-interview-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/react-interview-guide/actions/workflows/ci.yml)
+
 Over 90 React interview questions with **clear, accurate answers for React 19**, from junior to senior level. Every answer is hidden in a collapsible block so you can test yourself first. Answers explain the *why*, show idiomatic code, and point out the pitfalls interviewers like to probe.
 
 Answers target **React 19** (including features up to React 19.2 where noted): Actions, `useActionState`, `useOptimistic`, `use`, `ref` as a prop, ref cleanup functions, `<Context>` as a provider, Server Components and the React Compiler, as well as the fundamentals that have not changed.

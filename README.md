@@ -84,6 +84,7 @@ npm test
 2. Verifies that every `<details>` has a matching `</details>` and a `<summary>`, and that each question has exactly one answer.
 3. Verifies that question numbering has no gaps and that no question title appears twice.
 4. Runs every `js run` code block with Node and compares the real output with the expected output written in comments (`// → value`, or an `// Output:` block).
+5. Verifies that the chapter table in this README lists every chapter with its real number of questions, and that the total question and chapter counts stated in the README match.
 
 ## Contributing
 
@@ -111,7 +112,7 @@ Corrections and new questions are welcome.
 
 - Only document APIs that are stable in a released React version. If something is experimental or canary-only, leave it out or label it clearly.
 - If a concept can be shown in plain JavaScript, make it a `js run` block with its expected output in comments.
-- Update the question count in the table above and run `npm test` before opening a pull request.
+- Update the question count in the table above and run `npm test` before opening a pull request; it fails if a count is out of date.
 
 ## License
 

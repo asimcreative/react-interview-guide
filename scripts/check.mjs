@@ -23,6 +23,10 @@
 //    ```js run runs the block as a CommonJS script (sloppy mode is available);
 //    ```js run module runs it as an ES module (strict mode, top-level await).
 //
+// 5. The README's chapter table lists every chapter with its real number of
+//    questions, and every "N questions" / "N chapters" claim in the README
+//    matches the chapters.
+//
 // Fenced code blocks and inline code are ignored for checks 1 to 3.
 
 import { execFile } from 'node:child_process';
@@ -308,6 +312,33 @@ try {
   });
 } finally {
   await rm(workDir, { recursive: true, force: true });
+}
+
+// 5. README counts
+{
+  const readmeFile = join(root, 'README.md');
+  const readme = sources.get(readmeFile) ?? '';
+  const counts = new Map(questionCounts);
+  const listed = new Set();
+  const rowRe = /^\|\s*\d+\s*\|\s*\[[^\]]*\]\((chapters\/[^)#\s]+)\)\s*\|\s*(\d+)\s*\|/gm;
+  for (const [, rel, claimed] of readme.matchAll(rowRe)) {
+    listed.add(rel);
+    if (!counts.has(rel)) problems.push(`README.md: the chapter table lists ${rel}, which has no numbered questions`);
+    else if (counts.get(rel) !== Number(claimed)) {
+      problems.push(`README.md: the chapter table says ${rel} has ${claimed} questions, it has ${counts.get(rel)}`);
+    }
+  }
+  for (const rel of counts.keys()) {
+    if (rel.startsWith('chapters/') && !listed.has(rel)) problems.push(`README.md: ${rel} is missing from the chapter table`);
+  }
+  const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const chapters = questionCounts.filter(([rel]) => rel.startsWith('chapters/')).length;
+  for (const [claim, n] of readme.matchAll(/\b(\d+)(?= (?:React (?:19 )?interview )?questions\b)/g)) {
+    if (Number(n) !== total) problems.push(`README.md: says "${claim} questions", the chapters have ${total}`);
+  }
+  for (const [, n] of readme.matchAll(/\b(\d+) chapters\b/g)) {
+    if (Number(n) !== chapters) problems.push(`README.md: says "${n} chapters", there are ${chapters}`);
+  }
 }
 
 console.log('Questions per chapter:');

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `npm test` now checks the README: the chapter table must list every chapter with its real number of questions, and the "N questions" and "N chapters" totals must match the chapters. The contributing guide asked contributors to update these counts by hand, with nothing to catch a missed one.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

@@ -1,6 +1,6 @@
-# React Interview Guide: 93 React 19 interview questions with answers
+# React Interview Guide: 94 React 19 interview questions with answers
 
-React Interview Guide is a free, open-source set of 93 React interview questions for front-end developers preparing for interviews and for interviewers, with clear, accurate answers for React 19 from junior to senior level. It is written by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+React Interview Guide is a free, open-source set of 94 React interview questions for front-end developers preparing for interviews and for interviewers, with clear, accurate answers for React 19 from junior to senior level. It is written by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Start reading: [Rendering, Reconciliation and Keys](chapters/01-rendering-and-reconciliation.md)** · Get a local copy: `git clone https://github.com/asimcreative/react-interview-guide.git`
 
@@ -12,7 +12,7 @@ Answers target **React 19** (including features up to React 19.2 where noted): A
 
 ## Features
 
-- **93 questions in 15 chapters:** rendering and keys, state, hooks, `useEffect`, memoization, refs, context, forms, Actions, Server Components, Suspense, performance, testing, accessibility and state management.
+- **94 questions in 15 chapters:** rendering and keys, state, hooks, `useEffect`, memoization, refs, context, forms, Actions, Server Components, Suspense, performance, testing, accessibility and state management.
 - **Tagged by level:** every question is marked `Junior`, `Mid` or `Senior`.
 - **Self-test format:** answers are hidden in collapsible blocks.
 - **Runnable examples:** plain JavaScript examples marked `js run` are executed by `npm test`, which checks their output against the comments.
@@ -32,7 +32,7 @@ Answers target **React 19** (including features up to React 19.2 where noted): A
 | 8 | [Forms: Controlled and Uncontrolled](chapters/08-forms.md) | 6 | Controlled vs uncontrolled inputs, the mode-switch warning, form Actions, `useFormStatus`, validation, file inputs |
 | 9 | [Actions and the New Hooks](chapters/09-actions-and-new-hooks.md) | 7 | Actions, async transitions, `useActionState`, `useOptimistic`, `use` with promises, `useDeferredValue`, errors in Actions |
 | 10 | [Server Components](chapters/10-server-components.md) | 7 | What they are, Server Components vs SSR, `'use client'` and `'use server'`, serializable props, Server Functions and security, choosing client components, hydration mismatches |
-| 11 | [Suspense and Error Boundaries](chapters/11-suspense-and-error-boundaries.md) | 6 | Suspense, what can suspend, `lazy`, transitions and Suspense, error boundaries and their limits, root error callbacks |
+| 11 | [Suspense and Error Boundaries](chapters/11-suspense-and-error-boundaries.md) | 7 | Suspense, what can suspend, `lazy`, transitions and Suspense, error boundaries and their limits, root error callbacks, `<Activity>` |
 | 12 | [Performance and Profiling](chapters/12-performance-and-profiling.md) | 5 | Finding bottlenecks, the `<Profiler>` component, long lists and virtualization, transitions, bundle size |
 | 13 | [Testing with Testing Library](chapters/13-testing.md) | 7 | Testing philosophy, query priority, user-event, async UI, MSW for data fetching, `renderHook`, `act` |
 | 14 | [Accessibility](chapters/14-accessibility.md) | 5 | Semantic HTML and labels, buttons vs divs, focus management and dialogs, `useId`, live regions and accessibility testing |

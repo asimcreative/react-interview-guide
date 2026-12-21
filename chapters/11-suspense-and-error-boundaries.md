@@ -1,6 +1,6 @@
 # 11. Suspense and Error Boundaries
 
-What `<Suspense>` does and what can trigger it, `lazy`, how transitions interact with Suspense, error boundaries and their limits, and error reporting in React 19.
+What `<Suspense>` does and what can trigger it, `lazy`, how transitions interact with Suspense, error boundaries and their limits, error reporting in React 19, and hiding UI with `<Activity>`.
 
 [Back to contents](../README.md#contents)
 
@@ -203,6 +203,52 @@ root.render(<App />);
 ```
 
 React 19 also stopped re-throwing errors that a boundary has caught, which removes the duplicate console logs earlier versions produced. Errors in event handlers and async code still need your own `try`/`catch` and reporting, or global `window` error handlers.
+
+</details>
+
+### 7. What does `<Activity>` do, and how is it different from conditional rendering? `Senior`
+
+<details>
+<summary>Show answer</summary>
+
+`<Activity>` (React 19.2) hides a part of the UI **without losing its state**. With `mode="hidden"`, React:
+
+- keeps the component state and the DOM, including text typed into uncontrolled inputs;
+- hides the DOM with `display: none`;
+- **runs the cleanups of the effects** inside, and runs the effects again when the mode goes back to `"visible"`;
+- still re-renders the hidden children on new props, but at a lower priority.
+
+```jsx
+import { Activity, useState } from 'react';
+
+function Tabs() {
+  const [tab, setTab] = useState('editor');
+
+  return (
+    <>
+      <button onClick={() => setTab('editor')}>Editor</button>
+      <button onClick={() => setTab('preview')}>Preview</button>
+
+      <Activity mode={tab === 'editor' ? 'visible' : 'hidden'}>
+        <Editor />
+      </Activity>
+      <Activity mode={tab === 'preview' ? 'visible' : 'hidden'}>
+        <Preview />
+      </Activity>
+    </>
+  );
+}
+```
+
+| | `{open && <Panel />}` | `style={{ display: 'none' }}` | `<Activity mode="hidden">` |
+| --- | --- | --- | --- |
+| State and DOM kept | No | Yes | Yes |
+| Effects while hidden | Cleaned up | **Keep running** | Cleaned up |
+| Re-render priority while hidden | Not rendered | Normal | Low |
+
+A boundary that starts hidden renders its children without running their effects, so it can prepare a tab or the next page in advance. Data is only preloaded if the children read it from a Suspense-enabled source (`use`, `lazy`, a framework), not if they fetch it in an effect.
+
+**Common follow-up:** a hidden `<video>` keeps playing, because its DOM still exists. Pause it in an effect cleanup; `useLayoutEffect` fits here, because the cleanup belongs to the UI being hidden. In general, a component whose effects clean up correctly works inside `<Activity>` unchanged, and Strict Mode helps you find the ones that do not.
 
 </details>
 

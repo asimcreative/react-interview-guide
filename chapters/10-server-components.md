@@ -1,6 +1,6 @@
 # 10. Server Components
 
-React Server Components basics: what they are, how they differ from server-side rendering, the `'use client'` and `'use server'` directives, what can cross the server-client boundary, Server Functions and their security, and when a component must be a Client Component.
+React Server Components basics: what they are, how they differ from server-side rendering, the `'use client'` and `'use server'` directives, what can cross the server-client boundary, Server Functions and their security, when a component must be a Client Component, and hydration mismatches.
 
 Server Components need a framework or bundler integration (for example, Next.js App Router or React Router in its RSC mode), so the examples below are illustrative.
 
@@ -183,6 +183,48 @@ Make a component a Client Component when it needs anything that only exists in t
 Keep the boundary **low in the tree**: make the small interactive leaf (a like button, a search box, a carousel) a Client Component, and keep the page, layout and data-heavy parts as Server Components. Marking a whole page `'use client'` because one button needs state ships the entire page's code to the browser.
 
 Client Components still render on the server during SSR for the initial HTML, so their render code must not access `window` directly at the top level; use effects or check for the environment.
+
+</details>
+
+### 7. What causes a hydration mismatch, and how do you fix it? `Mid`
+
+<details>
+<summary>Show answer</summary>
+
+Hydration attaches React to HTML that the server already rendered. It expects the **first client render to produce the same output** as the server. A mismatch happens when the render depends on something that differs between the two:
+
+- `typeof window !== 'undefined'` checks, `localStorage`, `window.innerWidth` or `navigator` read during render;
+- values that change every time: `Date.now()`, `new Date()`, `Math.random()`;
+- locale or time zone formatting, when the server uses another locale than the visitor;
+- invalid HTML nesting (a `<div>` inside a `<p>`), which the browser repairs before React sees it;
+- browser extensions that change the page before React loads.
+
+If **text or elements** differ, React throws away the server HTML up to the closest Suspense boundary (or the root), renders that part again on the client and calls `onRecoverableError`. The page works, but the fast first paint was wasted. If only an **attribute** differs, React logs an error in development and **leaves the server value in place**, so the element can stay wrong.
+
+The fix is to render the same thing first and change it afterwards. `useSyncExternalStore` has a separate server snapshot for this, which React also uses while hydrating:
+
+```jsx
+import { useSyncExternalStore } from 'react';
+
+function subscribe(callback) {
+  window.addEventListener('online', callback);
+  window.addEventListener('offline', callback);
+  return () => {
+    window.removeEventListener('online', callback);
+    window.removeEventListener('offline', callback);
+  };
+}
+
+function useOnlineStatus() {
+  return useSyncExternalStore(
+    subscribe,
+    () => navigator.onLine, // on the client, after hydration
+    () => true,             // on the server and during hydration
+  );
+}
+```
+
+Other options: set the value in an effect, use `useId` for generated IDs, or pass the server's value (a timestamp, the locale) to the client as a prop. For a single element whose text must differ, such as a timestamp, `suppressHydrationWarning` silences the error, but React then **keeps the server's text**. It works one level deep and is an escape hatch, not a fix.
 
 </details>
 

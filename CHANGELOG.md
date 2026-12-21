@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Added
 
 - `npm test` now checks the README: the chapter table must list every chapter with its real number of questions, and the "N questions" and "N chapters" totals must match the chapters. The contributing guide asked contributors to update these counts by hand, with nothing to catch a missed one.
+- Chapter 10: "What causes a hydration mismatch, and how do you fix it?", a common interview question the guide only mentioned in passing: typical causes, what React does with differing text and attributes, `useSyncExternalStore` with a server snapshot, and the limits of `suppressHydrationWarning`.
 
 ## [1.0.0] - 2026-12-16
 
